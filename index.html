@@ -1,0 +1,3778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rifatstore - Toko Online</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#ff5722;
+    --orange:#ff9800;
+    --red:#ff1744;
+    --bg:#f5f5f5;
+    --white:#fff;
+    --text:#222;
+    --muted:#777;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ================= LOGIN ================= */
+
+.login-page{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.2),transparent 25%),
+    linear-gradient(135deg,#ff3d00,#ff5722,#ff9800);
+
+    transition:.4s;
+}
+
+.login-page.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.login-box{
+    width:420px;
+    max-width:100%;
+
+    padding:35px;
+
+    background:white;
+    border-radius:25px;
+
+    box-shadow:0 25px 70px rgba(0,0,0,.25);
+
+    animation:loginPop .5s ease;
+}
+
+@keyframes loginPop{
+    from{
+        opacity:0;
+        transform:translateY(25px) scale(.95);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.login-icon{
+    width:70px;
+    height:70px;
+
+    margin:auto;
+    margin-bottom:15px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+        135deg,
+        #ff5722,
+        #ff9800
+    );
+
+    color:white;
+    font-size:32px;
+}
+
+.login-logo{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.login-logo h1{
+    font-size:34px;
+    font-weight:900;
+    color:#ff5722;
+}
+
+.login-logo h1 span{
+    color:#ff9800;
+}
+
+.login-logo p{
+    margin-top:7px;
+    color:#888;
+    font-size:12px;
+}
+
+.auth-buttons{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.auth-tab{
+    flex:1;
+
+    padding:13px;
+
+    border-radius:11px;
+
+    background:#f2f2f2;
+    color:#666;
+
+    font-size:13px;
+    font-weight:bold;
+}
+
+.auth-tab.active{
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff5722,
+        #ff9800
+    );
+}
+
+.auth-form{
+    display:none;
+}
+
+.auth-form.active{
+    display:block;
+}
+
+.login-group{
+    margin-bottom:15px;
+}
+
+.login-group label{
+    display:block;
+
+    margin-bottom:7px;
+
+    font-size:12px;
+    font-weight:bold;
+}
+
+.login-input{
+    width:100%;
+    height:48px;
+
+    padding:0 14px;
+
+    border:1px solid #ddd;
+    border-radius:11px;
+
+    outline:none;
+
+    font-size:13px;
+}
+
+.login-input:focus{
+    border-color:#ff5722;
+
+    box-shadow:
+    0 0 0 3px rgba(255,87,34,.1);
+}
+
+.password-box{
+    position:relative;
+}
+
+.password-box .login-input{
+    padding-right:45px;
+}
+
+.show-password{
+    position:absolute;
+
+    right:12px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    background:none;
+
+    font-size:17px;
+}
+
+.login-button{
+    width:100%;
+    height:50px;
+
+    margin-top:5px;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d00,
+        #ff9800
+    );
+
+    color:white;
+
+    font-weight:900;
+}
+
+.login-error{
+    display:none;
+
+    padding:10px;
+    margin-bottom:12px;
+
+    border-radius:9px;
+
+    background:#ffebee;
+    color:#d32f2f;
+
+    text-align:center;
+
+    font-size:11px;
+    font-weight:bold;
+}
+
+.login-error.show{
+    display:block;
+}
+
+.login-success{
+    display:none;
+
+    padding:10px;
+    margin-bottom:12px;
+
+    border-radius:9px;
+
+    background:#e8f5e9;
+    color:#2e7d32;
+
+    text-align:center;
+
+    font-size:11px;
+    font-weight:bold;
+}
+
+.login-success.show{
+    display:block;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff3d00,
+        #ff5722,
+        #ff9800
+    );
+
+    box-shadow:0 3px 15px rgba(255,87,34,.25);
+}
+
+.container{
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+.navbar{
+    min-height:72px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:20px;
+}
+
+.logo{
+    color:white;
+    font-size:25px;
+    font-weight:900;
+}
+
+.logo span{
+    color:#fff3cd;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+
+    font-size:13px;
+    font-weight:bold;
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.icon-btn{
+    position:relative;
+
+    width:41px;
+    height:41px;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.18);
+    color:white;
+
+    font-size:18px;
+}
+
+.badge{
+    position:absolute;
+
+    top:-5px;
+    right:-4px;
+
+    width:19px;
+    height:19px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:#ff1744;
+    color:white;
+
+    border:2px solid white;
+
+    font-size:9px;
+}
+
+.user-name{
+    padding:9px 12px;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.18);
+
+    color:white;
+
+    font-size:11px;
+    font-weight:bold;
+}
+
+.logout-btn{
+    padding:9px 12px;
+
+    border-radius:10px;
+
+    background:white;
+    color:#ff5722;
+
+    font-size:11px;
+    font-weight:bold;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    padding:25px 0;
+}
+
+.hero-box{
+    min-height:430px;
+
+    position:relative;
+    overflow:hidden;
+
+    display:flex;
+    align-items:center;
+
+    padding:50px;
+
+    border-radius:25px;
+
+    color:white;
+
+    background:
+    radial-gradient(
+        circle at 85% 15%,
+        rgba(255,255,255,.35),
+        transparent 20%
+    ),
+    linear-gradient(
+        120deg,
+        #ff3d00,
+        #ff5722,
+        #ff9800
+    );
+}
+
+.hero-content{
+    max-width:600px;
+    position:relative;
+    z-index:2;
+}
+
+.hero-label{
+    display:inline-block;
+
+    padding:9px 15px;
+    margin-bottom:20px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.18);
+
+    font-size:11px;
+    font-weight:bold;
+}
+
+.hero h1{
+    font-size:60px;
+    line-height:1.02;
+
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#fff176;
+}
+
+.hero p{
+    max-width:500px;
+
+    line-height:1.7;
+
+    color:#fff4ed;
+
+    font-size:14px;
+
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+}
+
+.btn{
+    padding:13px 20px;
+
+    border-radius:13px;
+
+    font-weight:bold;
+}
+
+.btn-primary{
+    background:white;
+    color:#f4511e;
+}
+
+.btn-light{
+    background:rgba(255,255,255,.18);
+    color:white;
+
+    border:1px solid rgba(255,255,255,.4);
+}
+
+.hero-circle{
+    position:absolute;
+
+    width:430px;
+    height:430px;
+
+    border-radius:50%;
+
+    right:-50px;
+    top:5px;
+
+    background:white;
+
+    opacity:.14;
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    padding:32px 0;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.section-title{
+    font-size:25px;
+}
+
+.section-subtitle{
+    color:var(--muted);
+
+    font-size:12px;
+
+    margin-top:5px;
+}
+
+/* ================= CATEGORY ================= */
+
+.categories{
+    display:grid;
+
+    grid-template-columns:
+    repeat(6,1fr);
+
+    gap:13px;
+}
+
+.category{
+    background:white;
+
+    border:1px solid #eee;
+
+    padding:17px 10px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    transition:.25s;
+}
+
+.category:hover,
+.category.active{
+    transform:translateY(-4px);
+
+    border-color:#ff6d00;
+
+    background:#fff8f3;
+
+    box-shadow:
+    0 7px 20px rgba(255,87,34,.16);
+}
+
+.category-icon{
+    width:52px;
+    height:52px;
+
+    margin:auto;
+    margin-bottom:9px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#fff3e0;
+
+    font-size:26px;
+}
+
+.category-name{
+    font-size:11px;
+    font-weight:bold;
+}
+
+/* ================= PRODUCTS ================= */
+
+.filter-bar{
+    display:flex;
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin-bottom:22px;
+}
+
+.search-box{
+    height:45px;
+
+    display:flex;
+    align-items:center;
+
+    flex:1;
+    max-width:550px;
+
+    padding:0 14px;
+
+    background:white;
+
+    border:2px solid #ff6d00;
+
+    border-radius:12px;
+}
+
+.search-box input{
+    width:100%;
+
+    margin-left:8px;
+
+    border:0;
+    outline:0;
+
+    font-size:13px;
+}
+
+.sort-select{
+    height:45px;
+
+    padding:0 15px;
+
+    background:white;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    outline:none;
+}
+
+.products{
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:18px;
+}
+
+.product{
+    overflow:hidden;
+
+    background:white;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 3px 12px rgba(0,0,0,.06);
+
+    transition:.25s;
+}
+
+.product:hover{
+    transform:translateY(-7px);
+
+    box-shadow:
+    0 12px 30px rgba(255,87,34,.16);
+}
+
+.product-image{
+    height:225px;
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #fff3e0,
+        #fce4ec
+    );
+
+    font-size:80px;
+}
+
+.discount{
+    position:absolute;
+
+    top:12px;
+    left:12px;
+
+    padding:6px 9px;
+
+    border-radius:6px;
+
+    background:#ff1744;
+    color:white;
+
+    font-size:10px;
+    font-weight:900;
+}
+
+.wishlist{
+    position:absolute;
+
+    top:12px;
+    right:12px;
+
+    width:35px;
+    height:35px;
+
+    border-radius:50%;
+
+    background:white;
+
+    font-size:17px;
+}
+
+.wishlist.active{
+    color:#ff1744;
+}
+
+.product-info{
+    padding:17px;
+}
+
+.product-category{
+    color:#ff5722;
+
+    font-size:10px;
+    font-weight:900;
+}
+
+.product-name{
+    font-size:14px;
+    font-weight:800;
+
+    margin:6px 0;
+}
+
+.rating{
+    color:#ffb300;
+
+    font-size:11px;
+
+    margin-bottom:8px;
+}
+
+.rating span{
+    color:#999;
+}
+
+.price{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.current-price{
+    color:#ff4d00;
+
+    font-size:16px;
+    font-weight:900;
+}
+
+.old-price{
+    color:#aaa;
+
+    font-size:10px;
+
+    text-decoration:line-through;
+}
+
+.product-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-top:14px;
+}
+
+.stock{
+    color:#16a34a;
+
+    font-size:10px;
+    font-weight:bold;
+}
+
+.add-cart{
+    width:39px;
+    height:39px;
+
+    border-radius:11px;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d00,
+        #ff9800
+    );
+}
+
+/* ================= CART ================= */
+
+.overlay{
+    position:fixed;
+    inset:0;
+
+    background:rgba(10,10,25,.45);
+
+    z-index:2000;
+
+    display:none;
+}
+
+.overlay.show{
+    display:block;
+}
+
+.cart{
+    position:absolute;
+
+    right:0;
+    top:0;
+
+    width:min(430px,100%);
+    height:100%;
+
+    background:white;
+
+    display:flex;
+    flex-direction:column;
+}
+
+.cart-header{
+    padding:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d00,
+        #ff9800
+    );
+}
+
+.cart-header h2{
+    font-size:19px;
+}
+
+.close{
+    width:34px;
+    height:34px;
+
+    border-radius:9px;
+
+    background:#eee;
+}
+
+.cart-header .close{
+    background:rgba(255,255,255,.2);
+    color:white;
+}
+
+.cart-items{
+    flex:1;
+
+    overflow:auto;
+
+    padding:18px;
+}
+
+.cart-item{
+    display:flex;
+    gap:12px;
+
+    margin-bottom:17px;
+
+    padding-bottom:17px;
+
+    border-bottom:1px solid #eee;
+}
+
+.cart-img{
+    width:75px;
+    height:75px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:#fff3e0;
+
+    font-size:30px;
+}
+
+.cart-details{
+    flex:1;
+}
+
+.cart-details h4{
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.cart-price{
+    color:#ff5722;
+
+    font-size:12px;
+    font-weight:bold;
+}
+
+.quantity{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    margin-top:8px;
+}
+
+.quantity button{
+    width:25px;
+    height:25px;
+
+    border-radius:7px;
+
+    background:#f0f1f7;
+}
+
+.delete-item{
+    color:#ff1744 !important;
+
+    background:none !important;
+}
+
+.cart-footer{
+    padding:20px;
+
+    border-top:1px solid #eee;
+}
+
+.summary{
+    display:flex;
+    justify-content:space-between;
+
+    margin-bottom:8px;
+
+    font-size:13px;
+}
+
+.summary.total{
+    margin:15px 0;
+
+    font-size:18px;
+    font-weight:900;
+}
+
+.checkout{
+    width:100%;
+
+    padding:15px;
+
+    border-radius:13px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d00,
+        #ff9800
+    );
+
+    color:white;
+
+    font-weight:900;
+}
+
+/* ================= MODAL ================= */
+
+.modal-bg{
+    position:fixed;
+    inset:0;
+
+    background:rgba(10,10,25,.5);
+
+    z-index:3000;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+.modal-bg.show{
+    display:flex;
+}
+
+.modal{
+    width:min(600px,100%);
+
+    max-height:90vh;
+
+    overflow:auto;
+
+    padding:25px;
+
+    background:white;
+
+    border-radius:20px;
+
+    border-top:5px solid #ff6d00;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.detail{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:25px;
+}
+
+.detail-image{
+    height:400px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #fff3e0,
+        #fce4ec
+    );
+
+    border-radius:18px;
+
+    font-size:130px;
+}
+
+.detail-info h2{
+    font-size:28px;
+
+    margin-bottom:10px;
+}
+
+.detail-info p{
+    color:#777;
+
+    line-height:1.7;
+
+    font-size:14px;
+
+    margin:15px 0;
+}
+
+.detail-price{
+    color:#ff4d00;
+
+    font-size:25px;
+    font-weight:900;
+}
+
+.form-grid{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:13px;
+}
+
+.form-group{
+    margin-bottom:14px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    display:block;
+
+    font-size:12px;
+    font-weight:bold;
+
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:13px;
+}
+
+.form-group textarea{
+    min-height:80px;
+}
+
+.payment-methods{
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:10px;
+}
+
+.payment{
+    padding:13px;
+
+    border:1px solid #ddd;
+
+    border-radius:11px;
+
+    text-align:center;
+
+    font-size:12px;
+    font-weight:bold;
+}
+
+.payment.selected{
+    border:2px solid #ff6d00;
+
+    background:#fff3e0;
+
+    color:#e65100;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    margin-top:70px;
+
+    padding:50px 0 25px;
+
+    color:white;
+
+    background:#202020;
+}
+
+.footer-grid{
+    display:grid;
+
+    grid-template-columns:
+    2fr 1fr 1fr 1fr;
+
+    gap:30px;
+}
+
+.footer-brand p{
+    max-width:350px;
+
+    margin-top:12px;
+
+    color:#aaa;
+
+    font-size:13px;
+
+    line-height:1.7;
+}
+
+.footer-col h4{
+    margin-bottom:15px;
+}
+
+.footer-col a{
+    display:block;
+
+    color:#aaa;
+
+    text-decoration:none;
+
+    font-size:12px;
+
+    margin:10px 0;
+}
+
+.footer-bottom{
+    margin-top:35px;
+
+    padding-top:20px;
+
+    border-top:1px solid #333;
+
+    color:#888;
+
+    text-align:center;
+
+    font-size:11px;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+
+    bottom:25px;
+    left:50%;
+
+    transform:translate(-50%,100px);
+
+    padding:13px 18px;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff4d00,
+        #ff9800
+    );
+
+    color:white;
+
+    font-size:12px;
+    font-weight:bold;
+
+    z-index:5000;
+
+    opacity:0;
+
+    transition:.3s;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:
+    translate(-50%,0);
+}
+
+.empty{
+    grid-column:1/-1;
+
+    padding:50px 20px;
+
+    text-align:center;
+
+    color:#777;
+}
+
+.empty-icon{
+    font-size:45px;
+
+    margin-bottom:10px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .products{
+        grid-template-columns:
+        repeat(3,1fr);
+    }
+
+    .categories{
+        grid-template-columns:
+        repeat(3,1fr);
+    }
+
+    .nav-links{
+        display:none;
+    }
+}
+
+@media(max-width:650px){
+
+    .user-name{
+        display:none;
+    }
+
+    .hero-box{
+        padding:30px 25px;
+    }
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .products{
+        grid-template-columns:
+        repeat(2,1fr);
+
+        gap:12px;
+    }
+
+    .product-image{
+        height:165px;
+        font-size:60px;
+    }
+
+    .categories{
+        grid-template-columns:
+        repeat(3,1fr);
+
+        gap:8px;
+    }
+
+    .category{
+        padding:12px 5px;
+    }
+
+    .category-icon{
+        width:45px;
+        height:45px;
+
+        font-size:21px;
+    }
+
+    .detail{
+        grid-template-columns:1fr;
+    }
+
+    .detail-image{
+        height:300px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .login-box{
+        padding:27px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     HALAMAN LOGIN
+===================================================== -->
+
+<div class="login-page" id="loginPage">
+
+<div class="login-box">
+
+<div class="login-logo">
+
+<div class="login-icon">
+🛍️
+</div>
+
+<h1>
+Rifat<span>store</span>
+</h1>
+
+<p>
+Belanja mudah, cepat dan nyaman
+</p>
+
+</div>
+
+
+<!-- PILIHAN MASUK / BUAT AKUN -->
+
+<div class="auth-buttons">
+
+<button
+class="auth-tab active"
+id="loginTab"
+onclick="showAuth('login')">
+
+Masuk
+
+</button>
+
+<button
+class="auth-tab"
+id="registerTab"
+onclick="showAuth('register')">
+
+Buat Akun
+
+</button>
+
+</div>
+
+
+<div
+class="login-error"
+id="loginError">
+
+</div>
+
+
+<div
+class="login-success"
+id="loginSuccess">
+
+</div>
+
+
+<!-- ================= MASUK ================= -->
+
+<form
+class="auth-form active"
+id="loginForm"
+onsubmit="login(event)">
+
+<div class="login-group">
+
+<label>
+Username
+</label>
+
+<input
+class="login-input"
+id="loginUsername"
+type="text"
+placeholder="Masukkan username"
+required>
+
+</div>
+
+
+<div class="login-group">
+
+<label>
+Password
+</label>
+
+<div class="password-box">
+
+<input
+class="login-input"
+id="loginPassword"
+type="password"
+placeholder="Masukkan password"
+required>
+
+<button
+type="button"
+class="show-password"
+onclick="togglePassword('loginPassword',this)">
+
+👁️
+
+</button>
+
+</div>
+
+</div>
+
+
+<button
+class="login-button"
+type="submit">
+
+Masuk ke Rifatstore
+
+</button>
+
+</form>
+
+
+<!-- ================= BUAT AKUN ================= -->
+
+<form
+class="auth-form"
+id="registerForm"
+onsubmit="register(event)">
+
+<div class="login-group">
+
+<label>
+Nama Lengkap
+</label>
+
+<input
+class="login-input"
+id="registerName"
+type="text"
+placeholder="Masukkan nama lengkap"
+required>
+
+</div>
+
+
+<div class="login-group">
+
+<label>
+Username
+</label>
+
+<input
+class="login-input"
+id="registerUsername"
+type="text"
+placeholder="Buat username"
+required>
+
+</div>
+
+
+<div class="login-group">
+
+<label>
+Email
+</label>
+
+<input
+class="login-input"
+id="registerEmail"
+type="email"
+placeholder="Masukkan email"
+required>
+
+</div>
+
+
+<div class="login-group">
+
+<label>
+Password
+</label>
+
+<div class="password-box">
+
+<input
+class="login-input"
+id="registerPassword"
+type="password"
+placeholder="Buat password"
+required>
+
+<button
+type="button"
+class="show-password"
+onclick="togglePassword('registerPassword',this)">
+
+👁️
+
+</button>
+
+</div>
+
+</div>
+
+
+<div class="login-group">
+
+<label>
+Konfirmasi Password
+</label>
+
+<input
+class="login-input"
+id="registerConfirm"
+type="password"
+placeholder="Ulangi password"
+required>
+
+</div>
+
+
+<button
+class="login-button"
+type="submit">
+
+Buat Akun
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     WEBSITE UTAMA
+===================================================== -->
+
+<div
+id="storeWebsite"
+style="display:none">
+
+
+<header>
+
+<div class="container navbar">
+
+<div class="logo">
+Rifat<span>store</span>
+</div>
+
+
+<nav class="nav-links">
+
+<a href="#home">
+Home
+</a>
+
+<a href="#products">
+Produk
+</a>
+
+<a href="#categories">
+Kategori
+</a>
+
+<a href="#about">
+Tentang
+</a>
+
+</nav>
+
+
+<div class="nav-actions">
+
+<span
+class="user-name"
+id="userDisplay">
+
+👤 User
+
+</span>
+
+
+<button
+class="icon-btn"
+onclick="openWishlist()">
+
+♡
+
+</button>
+
+
+<button
+class="icon-btn"
+onclick="openCart()">
+
+🛒
+
+<span
+class="badge"
+id="cartBadge">
+
+0
+
+</span>
+
+</button>
+
+
+<button
+class="logout-btn"
+onclick="logout()">
+
+Keluar
+
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<main id="home">
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-box">
+
+<div class="hero-content">
+
+<div class="hero-label">
+🔥 PROMO SPESIAL RIFATSTORE
+</div>
+
+<h1>
+Belanja Lebih<br>
+<span>Seru & Hemat.</span>
+</h1>
+
+<p>
+Temukan berbagai produk pilihan
+dengan harga terbaik. Belanja mudah,
+cepat, aman, dan nyaman hanya di
+Rifatstore.
+</p>
+
+<div class="hero-buttons">
+
+<button
+class="btn btn-primary"
+onclick="scrollToProducts()">
+
+Belanja Sekarang →
+
+</button>
+
+<button
+class="btn btn-light"
+onclick="showPromo()">
+
+🎁 Lihat Promo
+
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-circle"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- KATEGORI -->
+
+<section
+class="section"
+id="categories">
+
+<div class="container">
+
+<div class="section-header">
+
+<div>
+
+<h2 class="section-title">
+Kategori
+</h2>
+
+<p class="section-subtitle">
+Cari produk berdasarkan kategori
+</p>
+
+</div>
+
+</div>
+
+
+<div class="categories">
+
+<button
+class="category active"
+onclick="filterCategory('Semua',this)">
+
+<div class="category-icon">
+✨
+</div>
+
+<div class="category-name">
+Semua
+</div>
+
+</button>
+
+
+<button
+class="category"
+onclick="filterCategory('Elektronik',this)">
+
+<div class="category-icon">
+📱
+</div>
+
+<div class="category-name">
+Elektronik
+</div>
+
+</button>
+
+
+<button
+class="category"
+onclick="filterCategory('Fashion',this)">
+
+<div class="category-icon">
+👕
+</div>
+
+<div class="category-name">
+Fashion
+</div>
+
+</button>
+
+
+<button
+class="category"
+onclick="filterCategory('Gaming',this)">
+
+<div class="category-icon">
+🎮
+</div>
+
+<div class="category-name">
+Gaming
+</div>
+
+</button>
+
+
+<button
+class="category"
+onclick="filterCategory('Aksesoris',this)">
+
+<div class="category-icon">
+🎧
+</div>
+
+<div class="category-name">
+Aksesoris
+</div>
+
+</button>
+
+
+<button
+class="category"
+onclick="filterCategory('Lifestyle',this)">
+
+<div class="category-icon">
+☕
+</div>
+
+<div class="category-name">
+Lifestyle
+</div>
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PRODUK -->
+
+<section
+class="section"
+id="products">
+
+<div class="container">
+
+<div class="section-header">
+
+<div>
+
+<h2 class="section-title">
+🔥 Produk Pilihan
+</h2>
+
+<p class="section-subtitle">
+Produk terbaik dengan harga spesial
+</p>
+
+</div>
+
+</div>
+
+
+<div class="filter-bar">
+
+<div class="search-box">
+
+🔎
+
+<input
+type="text"
+id="searchInput"
+placeholder="Cari produk..."
+oninput="renderProducts()">
+
+</div>
+
+
+<select
+class="sort-select"
+id="sortSelect"
+onchange="renderProducts()">
+
+<option value="default">
+Urutkan
+</option>
+
+<option value="low">
+Harga Terendah
+</option>
+
+<option value="high">
+Harga Tertinggi
+</option>
+
+<option value="rating">
+Rating Tertinggi
+</option>
+
+<option value="name">
+Nama A-Z
+</option>
+
+</select>
+
+</div>
+
+
+<div
+class="products"
+id="productContainer">
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer id="about">
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-brand">
+
+<div class="logo">
+Rifat<span>store</span>
+</div>
+
+<p>
+Rifatstore adalah toko online modern
+yang menyediakan berbagai produk
+berkualitas dengan harga terbaik.
+</p>
+
+</div>
+
+
+<div class="footer-col">
+
+<h4>
+Belanja
+</h4>
+
+<a href="#products">
+Semua Produk
+</a>
+
+<a href="#categories">
+Kategori
+</a>
+
+<a href="#">
+Promo
+</a>
+
+</div>
+
+
+<div class="footer-col">
+
+<h4>
+Bantuan
+</h4>
+
+<a href="#">
+Cara Belanja
+</a>
+
+<a href="#">
+Pembayaran
+</a>
+
+<a href="#">
+Pengiriman
+</a>
+
+</div>
+
+
+<div class="footer-col">
+
+<h4>
+Hubungi Kami
+</h4>
+
+<a href="#">
+WhatsApp
+</a>
+
+<a href="#">
+Instagram
+</a>
+
+<a href="#">
+Email
+</a>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+© 2026 Rifatstore.
+All Rights Reserved.
+
+</div>
+
+</div>
+
+</footer>
+
+</div>
+
+
+<!-- =====================================================
+     KERANJANG
+===================================================== -->
+
+<div
+class="overlay"
+id="cartOverlay"
+onclick="closeCartOutside(event)">
+
+<div class="cart">
+
+<div class="cart-header">
+
+<h2>
+🛒 Keranjang
+</h2>
+
+<button
+class="close"
+onclick="closeCart()">
+
+✕
+
+</button>
+
+</div>
+
+
+<div
+class="cart-items"
+id="cartItems">
+</div>
+
+
+<div class="cart-footer">
+
+<div class="summary">
+
+<span>
+Subtotal
+</span>
+
+<strong id="subtotal">
+Rp0
+</strong>
+
+</div>
+
+
+<div class="summary">
+
+<span>
+Ongkir
+</span>
+
+<strong id="shipping">
+Rp0
+</strong>
+
+</div>
+
+
+<div class="summary total">
+
+<span>
+Total
+</span>
+
+<strong id="total">
+Rp0
+</strong>
+
+</div>
+
+
+<button
+class="checkout"
+onclick="openCheckout()">
+
+Lanjut ke Checkout →
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     DETAIL PRODUK
+===================================================== -->
+
+<div
+class="modal-bg"
+id="detailModal">
+
+<div class="modal">
+
+<div class="modal-header">
+
+<h2>
+Detail Produk
+</h2>
+
+<button
+class="close"
+onclick="closeModal('detailModal')">
+
+✕
+
+</button>
+
+</div>
+
+
+<div
+class="detail"
+id="detailContent">
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     CHECKOUT
+===================================================== -->
+
+<div
+class="modal-bg"
+id="checkoutModal">
+
+<div class="modal">
+
+<div class="modal-header">
+
+<h2>
+Checkout
+</h2>
+
+<button
+class="close"
+onclick="closeModal('checkoutModal')">
+
+✕
+
+</button>
+
+</div>
+
+
+<form onsubmit="processCheckout(event)">
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>
+Nama Lengkap
+</label>
+
+<input
+id="customerName"
+type="text"
+required>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+No. WhatsApp
+</label>
+
+<input
+id="customerPhone"
+type="tel"
+required>
+
+</div>
+
+
+<div class="form-group full">
+
+<label>
+Alamat Pengiriman
+</label>
+
+<textarea
+id="customerAddress"
+required></textarea>
+
+</div>
+
+
+<div class="form-group full">
+
+<label>
+Metode Pembayaran
+</label>
+
+<div class="payment-methods">
+
+<div
+class="payment selected"
+onclick="selectPayment(this)">
+
+💵 COD
+
+</div>
+
+<div
+class="payment"
+onclick="selectPayment(this)">
+
+🏦 Transfer
+
+</div>
+
+<div
+class="payment"
+onclick="selectPayment(this)">
+
+📱 E-Wallet
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="form-group full">
+
+<div class="summary total">
+
+<span>
+Total Bayar
+</span>
+
+<strong id="checkoutTotal">
+Rp0
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+
+<button
+class="checkout"
+type="submit">
+
+Buat Pesanan ✓
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<div
+class="toast"
+id="toast">
+
+Produk berhasil ditambahkan 🛒
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   AUTH
+===================================================== */
+
+function showAuth(type){
+
+const loginTab =
+document.getElementById(
+"loginTab"
+);
+
+const registerTab =
+document.getElementById(
+"registerTab"
+);
+
+const loginForm =
+document.getElementById(
+"loginForm"
+);
+
+const registerForm =
+document.getElementById(
+"registerForm"
+);
+
+
+document
+.getElementById("loginError")
+.classList.remove("show");
+
+document
+.getElementById("loginSuccess")
+.classList.remove("show");
+
+
+if(type==="login"){
+
+loginTab.classList.add("active");
+registerTab.classList.remove("active");
+
+loginForm.classList.add("active");
+registerForm.classList.remove("active");
+
+}else{
+
+registerTab.classList.add("active");
+loginTab.classList.remove("active");
+
+registerForm.classList.add("active");
+loginForm.classList.remove("active");
+
+}
+
+}
+
+
+/* ================= BUAT AKUN ================= */
+
+function register(event){
+
+event.preventDefault();
+
+
+const name =
+document.getElementById(
+"registerName"
+).value.trim();
+
+const username =
+document.getElementById(
+"registerUsername"
+).value.trim();
+
+const email =
+document.getElementById(
+"registerEmail"
+).value.trim();
+
+const password =
+document.getElementById(
+"registerPassword"
+).value;
+
+const confirm =
+document.getElementById(
+"registerConfirm"
+).value;
+
+
+const error =
+document.getElementById(
+"loginError"
+);
+
+const success =
+document.getElementById(
+"loginSuccess"
+);
+
+
+error.classList.remove("show");
+success.classList.remove("show");
+
+
+if(password !== confirm){
+
+error.textContent =
+"Password dan konfirmasi password tidak sama.";
+
+error.classList.add("show");
+
+return;
+
+}
+
+
+if(password.length < 5){
+
+error.textContent =
+"Password minimal 5 karakter.";
+
+error.classList.add("show");
+
+return;
+
+}
+
+
+const existingUser =
+JSON.parse(
+localStorage.getItem(
+"rifatAccount"
+)
+);
+
+
+if(
+existingUser &&
+existingUser.username === username
+){
+
+error.textContent =
+"Username tersebut sudah digunakan.";
+
+error.classList.add("show");
+
+return;
+
+}
+
+
+const account = {
+
+name:name,
+username:username,
+email:email,
+password:password
+
+};
+
+
+localStorage.setItem(
+"rifatAccount",
+JSON.stringify(account)
+);
+
+
+success.textContent =
+"Akun berhasil dibuat. Silakan masuk.";
+
+success.classList.add("show");
+
+
+document
+.getElementById("registerForm")
+.reset();
+
+
+setTimeout(()=>{
+
+showAuth("login");
+
+document
+.getElementById("loginUsername")
+.value=username;
+
+},1000);
+
+}
+
+
+/* ================= MASUK ================= */
+
+function login(event){
+
+event.preventDefault();
+
+
+const username =
+document.getElementById(
+"loginUsername"
+).value.trim();
+
+const password =
+document.getElementById(
+"loginPassword"
+).value;
+
+
+const account =
+JSON.parse(
+localStorage.getItem(
+"rifatAccount"
+)
+);
+
+
+const error =
+document.getElementById(
+"loginError"
+);
+
+
+if(
+!account
+){
+
+error.textContent =
+"Silakan buat akun terlebih dahulu.";
+
+error.classList.add("show");
+
+return;
+
+}
+
+
+if(
+username === account.username &&
+password === account.password
+){
+
+localStorage.setItem(
+"rifatLoggedIn",
+"true"
+);
+
+localStorage.setItem(
+"rifatUsername",
+account.name
+);
+
+error.classList.remove("show");
+
+showStore();
+
+}else{
+
+error.textContent =
+"Username atau password salah.";
+
+error.classList.add("show");
+
+}
+
+}
+
+
+/* ================= PASSWORD ================= */
+
+function togglePassword(id,button){
+
+const input =
+document.getElementById(id);
+
+
+if(input.type==="password"){
+
+input.type="text";
+
+button.textContent="🙈";
+
+}else{
+
+input.type="password";
+
+button.textContent="👁️";
+
+}
+
+}
+
+
+/* ================= STORE ================= */
+
+function showStore(){
+
+document
+.getElementById("loginPage")
+.classList.add("hide");
+
+
+document
+.getElementById("storeWebsite")
+.style.display="block";
+
+
+const username =
+localStorage.getItem(
+"rifatUsername"
+) || "User";
+
+
+document
+.getElementById("userDisplay")
+.textContent =
+"👤 "+username;
+
+
+renderProducts();
+renderCart();
+updateBadge();
+
+}
+
+
+function logout(){
+
+localStorage.removeItem(
+"rifatLoggedIn"
+);
+
+localStorage.removeItem(
+"rifatUsername"
+);
+
+location.reload();
+
+}
+
+
+/* =====================================================
+   DATA PRODUK
+===================================================== */
+
+const products=[
+
+{
+id:1,
+name:"Smartphone Rifat X1",
+category:"Elektronik",
+price:3499000,
+oldPrice:3999000,
+discount:13,
+rating:4.9,
+sold:1250,
+emoji:"📱",
+description:"Smartphone modern dengan performa tinggi, kamera jernih dan baterai tahan lama."
+},
+
+{
+id:2,
+name:"Wireless Headphone Pro",
+category:"Aksesoris",
+price:799000,
+oldPrice:999000,
+discount:20,
+rating:4.8,
+sold:845,
+emoji:"🎧",
+description:"Headphone wireless dengan suara jernih dan bass kuat."
+},
+
+{
+id:3,
+name:"Gaming Mouse X7",
+category:"Gaming",
+price:459000,
+oldPrice:599000,
+discount:23,
+rating:4.7,
+sold:732,
+emoji:"🖱️",
+description:"Gaming mouse presisi tinggi dengan desain ergonomis."
+},
+
+{
+id:4,
+name:"Mechanical Keyboard",
+category:"Gaming",
+price:899000,
+oldPrice:1199000,
+discount:25,
+rating:4.9,
+sold:540,
+emoji:"⌨️",
+description:"Keyboard mechanical dengan switch responsif."
+},
+
+{
+id:5,
+name:"Premium Hoodie",
+category:"Fashion",
+price:299000,
+oldPrice:399000,
+discount:25,
+rating:4.8,
+sold:1200,
+emoji:"🧥",
+description:"Hoodie premium dengan bahan nyaman."
+},
+
+{
+id:6,
+name:"Smart Watch S9",
+category:"Elektronik",
+price:1299000,
+oldPrice:1599000,
+discount:19,
+rating:4.6,
+sold:420,
+emoji:"⌚",
+description:"Smartwatch modern dengan berbagai fitur pintar."
+},
+
+{
+id:7,
+name:"Sneakers Urban",
+category:"Fashion",
+price:649000,
+oldPrice:799000,
+discount:19,
+rating:4.8,
+sold:950,
+emoji:"👟",
+description:"Sneakers stylish dengan desain modern."
+},
+
+{
+id:8,
+name:"Coffee Maker Mini",
+category:"Lifestyle",
+price:579000,
+oldPrice:699000,
+discount:17,
+rating:4.7,
+sold:320,
+emoji:"☕",
+description:"Coffee maker compact untuk membuat kopi."
+},
+
+{
+id:9,
+name:"Bluetooth Speaker",
+category:"Elektronik",
+price:389000,
+oldPrice:499000,
+discount:22,
+rating:4.7,
+sold:670,
+emoji:"🔊",
+description:"Speaker Bluetooth dengan suara powerful."
+},
+
+{
+id:10,
+name:"Gaming Controller",
+category:"Gaming",
+price:699000,
+oldPrice:849000,
+discount:18,
+rating:4.8,
+sold:430,
+emoji:"🎮",
+description:"Controller gaming ergonomis."
+},
+
+{
+id:11,
+name:"Canvas Backpack",
+category:"Fashion",
+price:349000,
+oldPrice:449000,
+discount:22,
+rating:4.6,
+sold:380,
+emoji:"🎒",
+description:"Tas backpack stylish dengan ruang luas."
+},
+
+{
+id:12,
+name:"Desk Lamp Pro",
+category:"Lifestyle",
+price:249000,
+oldPrice:329000,
+discount:24,
+rating:4.7,
+sold:250,
+emoji:"💡",
+description:"Lampu meja minimalis untuk belajar dan bekerja."
+}
+
+];
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+let cart =
+JSON.parse(
+localStorage.getItem(
+"rifatCart"
+)
+) || [];
+
+let wishlist =
+JSON.parse(
+localStorage.getItem(
+"rifatWishlist"
+)
+) || [];
+
+let currentCategory="Semua";
+
+
+function rupiah(number){
+
+return new Intl.NumberFormat(
+"id-ID",
+{
+style:"currency",
+currency:"IDR",
+maximumFractionDigits:0
+}
+).format(number);
+
+}
+
+
+function renderProducts(){
+
+const container =
+document.getElementById(
+"productContainer"
+);
+
+let data=[...products];
+
+
+const search =
+document.getElementById(
+"searchInput"
+).value.toLowerCase();
+
+
+const sort =
+document.getElementById(
+"sortSelect"
+).value;
+
+
+data=data.filter(product=>{
+
+const searchMatch =
+product.name
+.toLowerCase()
+.includes(search);
+
+const categoryMatch =
+currentCategory==="Semua" ||
+product.category===currentCategory;
+
+return searchMatch &&
+categoryMatch;
+
+});
+
+
+if(sort==="low")
+data.sort((a,b)=>a.price-b.price);
+
+if(sort==="high")
+data.sort((a,b)=>b.price-a.price);
+
+if(sort==="rating")
+data.sort((a,b)=>b.rating-a.rating);
+
+if(sort==="name")
+data.sort((a,b)=>
+a.name.localeCompare(b.name)
+);
+
+
+if(data.length===0){
+
+container.innerHTML=`
+
+<div class="empty">
+
+<div class="empty-icon">
+🔍
+</div>
+
+<h3>
+Produk tidak ditemukan
+</h3>
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+container.innerHTML =
+data.map(product=>`
+
+<div class="product">
+
+<div
+class="product-image"
+onclick="openDetail(${product.id})"
+style="cursor:pointer">
+
+${product.emoji}
+
+<div class="discount">
+-${product.discount}%
+</div>
+
+<button
+class="wishlist ${
+wishlist.includes(product.id)
+?"active":""
+}"
+onclick="
+toggleWishlist(
+event,
+${product.id}
+)">
+
+${
+wishlist.includes(product.id)
+?"♥":"♡"
+}
+
+</button>
+
+</div>
+
+
+<div class="product-info">
+
+<div class="product-category">
+${product.category}
+</div>
+
+<div
+class="product-name"
+onclick="openDetail(${product.id})"
+style="cursor:pointer">
+
+${product.name}
+
+</div>
+
+<div class="rating">
+
+★★★★★
+
+<span>
+${product.rating}
+·
+${product.sold}+ terjual
+</span>
+
+</div>
+
+
+<div class="price">
+
+<div class="current-price">
+${rupiah(product.price)}
+</div>
+
+<div class="old-price">
+${rupiah(product.oldPrice)}
+</div>
+
+</div>
+
+
+<div class="product-bottom">
+
+<div class="stock">
+✓ Stok tersedia
+</div>
+
+<button
+class="add-cart"
+onclick="addToCart(${product.id})">
+
+🛒
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+function filterCategory(category,element){
+
+currentCategory=category;
+
+document
+.querySelectorAll(".category")
+.forEach(
+btn=>btn.classList.remove("active")
+);
+
+element.classList.add("active");
+
+renderProducts();
+
+}
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+function addToCart(id){
+
+const product =
+products.find(
+p=>p.id===id
+);
+
+const existing =
+cart.find(
+item=>item.id===id
+);
+
+
+if(existing){
+
+existing.quantity++;
+
+}else{
+
+cart.push({
+...product,
+quantity:1
+});
+
+}
+
+saveCart();
+
+showToast(
+product.name+
+" ditambahkan ke keranjang 🛒"
+);
+
+}
+
+
+function saveCart(){
+
+localStorage.setItem(
+"rifatCart",
+JSON.stringify(cart)
+);
+
+renderCart();
+updateBadge();
+
+}
+
+
+function updateBadge(){
+
+const total =
+cart.reduce(
+(sum,item)=>
+sum+item.quantity,
+0
+);
+
+document
+.getElementById("cartBadge")
+.textContent=total;
+
+}
+
+
+function renderCart(){
+
+const container =
+document.getElementById(
+"cartItems"
+);
+
+
+if(cart.length===0){
+
+container.innerHTML=`
+
+<div class="empty">
+
+<div class="empty-icon">
+🛒
+</div>
+
+<h3>
+Keranjang masih kosong
+</h3>
+
+</div>
+
+`;
+
+}else{
+
+container.innerHTML =
+cart.map(item=>`
+
+<div class="cart-item">
+
+<div class="cart-img">
+${item.emoji}
+</div>
+
+<div class="cart-details">
+
+<h4>
+${item.name}
+</h4>
+
+<div class="cart-price">
+${rupiah(item.price)}
+</div>
+
+<div class="quantity">
+
+<button
+onclick="
+changeQuantity(
+${item.id},
+-1
+)">
+
+−
+
+</button>
+
+<span>
+${item.quantity}
+</span>
+
+<button
+onclick="
+changeQuantity(
+${item.id},
+1
+)">
+
++
+
+</button>
+
+<button
+class="delete-item"
+onclick="
+removeCart(${item.id})
+">
+
+🗑️
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+const subtotal =
+cart.reduce(
+(sum,item)=>
+sum+
+item.price*
+item.quantity,
+0
+);
+
+const shipping =
+subtotal>0?15000:0;
+
+const total =
+subtotal+shipping;
+
+
+document.getElementById(
+"subtotal"
+).textContent =
+rupiah(subtotal);
+
+document.getElementById(
+"shipping"
+).textContent =
+rupiah(shipping);
+
+document.getElementById(
+"total"
+).textContent =
+rupiah(total);
+
+document.getElementById(
+"checkoutTotal"
+).textContent =
+rupiah(total);
+
+}
+
+
+function changeQuantity(id,change){
+
+const item =
+cart.find(
+item=>item.id===id
+);
+
+if(!item)return;
+
+item.quantity+=change;
+
+if(item.quantity<=0){
+
+cart=cart.filter(
+item=>item.id!==id
+);
+
+}
+
+saveCart();
+
+}
+
+
+function removeCart(id){
+
+cart =
+cart.filter(
+item=>item.id!==id
+);
+
+saveCart();
+
+showToast(
+"Produk dihapus dari keranjang"
+);
+
+}
+
+
+function openCart(){
+
+document
+.getElementById("cartOverlay")
+.classList.add("show");
+
+renderCart();
+
+}
+
+
+function closeCart(){
+
+document
+.getElementById("cartOverlay")
+.classList.remove("show");
+
+}
+
+
+function closeCartOutside(event){
+
+if(
+event.target.id==="cartOverlay"
+){
+
+closeCart();
+
+}
+
+}
+
+
+/* =====================================================
+   WISHLIST
+===================================================== */
+
+function toggleWishlist(event,id){
+
+event.stopPropagation();
+
+if(wishlist.includes(id)){
+
+wishlist =
+wishlist.filter(
+item=>item!==id
+);
+
+showToast(
+"Dihapus dari wishlist"
+);
+
+}else{
+
+wishlist.push(id);
+
+showToast(
+"Ditambahkan ke wishlist ❤️"
+);
+
+}
+
+localStorage.setItem(
+"rifatWishlist",
+JSON.stringify(wishlist)
+);
+
+renderProducts();
+
+}
+
+
+function openWishlist(){
+
+if(wishlist.length===0){
+
+showToast(
+"Wishlist masih kosong ❤️"
+);
+
+return;
+
+}
+
+showToast(
+wishlist.length+
+" produk ada di wishlist ❤️"
+);
+
+}
+
+
+/* =====================================================
+   DETAIL
+===================================================== */
+
+function openDetail(id){
+
+const product =
+products.find(
+p=>p.id===id
+);
+
+
+document
+.getElementById("detailContent")
+.innerHTML=`
+
+<div class="detail-image">
+
+${product.emoji}
+
+</div>
+
+
+<div class="detail-info">
+
+<div class="product-category">
+
+${product.category}
+
+</div>
+
+
+<h2>
+
+${product.name}
+
+</h2>
+
+
+<div class="rating">
+
+★★★★★
+
+<span>
+${product.rating}
+</span>
+
+</div>
+
+
+<div class="detail-price">
+
+${rupiah(product.price)}
+
+</div>
+
+
+<p>
+
+${product.description}
+
+</p>
+
+
+<p>
+
+✓ Stok tersedia<br>
+✓ Produk berkualitas<br>
+✓ Pengiriman aman
+
+</p>
+
+
+<button
+class="checkout"
+onclick="
+addToCart(${product.id});
+closeModal('detailModal')
+">
+
+🛒 Tambahkan ke Keranjang
+
+</button>
+
+</div>
+
+`;
+
+
+document
+.getElementById("detailModal")
+.classList.add("show");
+
+}
+
+
+function closeModal(id){
+
+document
+.getElementById(id)
+.classList.remove("show");
+
+}
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+
+function openCheckout(){
+
+if(cart.length===0){
+
+showToast(
+"Keranjang masih kosong 🛒"
+);
+
+return;
+
+}
+
+document
+.getElementById("checkoutModal")
+.classList.add("show");
+
+}
+
+
+function selectPayment(element){
+
+document
+.querySelectorAll(".payment")
+.forEach(
+p=>p.classList.remove("selected")
+);
+
+element.classList.add("selected");
+
+}
+
+
+function processCheckout(event){
+
+event.preventDefault();
+
+
+const name =
+document.getElementById(
+"customerName"
+).value;
+
+const phone =
+document.getElementById(
+"customerPhone"
+).value;
+
+const address =
+document.getElementById(
+"customerAddress"
+).value;
+
+
+const total =
+cart.reduce(
+(sum,item)=>
+sum+
+item.price*
+item.quantity,
+0
+)+15000;
+
+
+const orderNumber =
+"RF-"+
+Date.now()
+.toString()
+.slice(-8);
+
+
+alert(
+
+`PESANAN BERHASIL 🎉
+
+Nomor Pesanan:
+${orderNumber}
+
+Nama:
+${name}
+
+WhatsApp:
+${phone}
+
+Total:
+${rupiah(total)}
+
+Alamat:
+${address}
+
+Terima kasih sudah berbelanja
+di Rifatstore!`
+
+);
+
+
+cart=[];
+
+saveCart();
+
+closeModal(
+"checkoutModal"
+);
+
+closeCart();
+
+event.target.reset();
+
+showToast(
+"Pesanan berhasil dibuat 🎉"
+);
+
+}
+
+
+/* =====================================================
+   PROMO
+===================================================== */
+
+function showPromo(){
+
+alert(
+
+`🔥 PROMO RIFATSTORE
+
+🎁 Diskon hingga 25%
+🚚 Gratis ongkir*
+💳 Banyak metode pembayaran
+⭐ Produk berkualitas
+
+Nikmati pengalaman belanja
+di Rifatstore!`
+
+);
+
+}
+
+
+function scrollToProducts(){
+
+document
+.getElementById("products")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer;
+
+function showToast(message){
+
+const toast =
+document.getElementById(
+"toast"
+);
+
+toast.textContent=message;
+
+toast.classList.add("show");
+
+clearTimeout(toastTimer);
+
+toastTimer =
+setTimeout(
+()=>{
+toast.classList.remove("show");
+},
+2500
+);
+
+}
+
+
+/* =====================================================
+   CEK LOGIN
+===================================================== */
+
+if(
+localStorage.getItem(
+"rifatLoggedIn"
+)==="true"
+){
+
+showStore();
+
+}
+
+
+/* =====================================================
+   MODAL CLOSE
+===================================================== */
+
+document
+.querySelectorAll(".modal-bg")
+.forEach(modal=>{
+
+modal.addEventListener(
+"click",
+function(event){
+
+if(event.target===modal){
+
+modal.classList.remove("show");
+
+}
+
+}
+);
+
+});
+
+</script>
+
+</body>
+</html>
